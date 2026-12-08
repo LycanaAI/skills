@@ -8,17 +8,24 @@ Agent skills for [Lycana](https://lycana.ai), the system-design diagram app. A s
 
 ## Install
 
-With the `lycana` command-line tool:
+One command:
 
 ```sh
-npm i -g lycana
+npx -y lycana@latest setup
+```
+
+It installs the `lycana` command-line tool, signs it in, and installs the `lycana` skill. It asks whether the skill is for this repository or for all your projects; `--repo` or `--global` answers that up front. It needs Node 20 or later.
+
+If the `lycana` tool is already installed:
+
+```sh
 lycana skill install
 ```
 
-Or directly:
+Or install only the skill:
 
 ```sh
-npx skills add LycanaAI/skills
+npx skills add LycanaAI/skills --skill lycana
 ```
 
 ## Layout
