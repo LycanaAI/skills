@@ -16,7 +16,7 @@ Missing, or older than 0.7.1: ask the user before installing, because this insta
 npm install -g lycana    # needs Node 20 or later
 ```
 
-Without Node, tell the user that standalone binaries for macOS, Linux and Windows exist (the `lycana` page on npm says where), and let them install one.
+The tool ships only on npm. Without Node, ask the user to install Node 20 or later first.
 
 Done when `lycana --version` prints 0.7.1 or later.
 
