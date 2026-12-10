@@ -1,6 +1,8 @@
 ---
 name: lycana
 description: Checks planned or finished code changes against the system architecture a team keeps as diagrams in Lycana (lycana.ai), and proposes diagram updates for a person to approve. Use when planning or finishing work that adds or changes architecture - a new feature, service, module, data store, external integration or route group, a change in how parts communicate, or responsibilities moving between parts - and when the user asks to map the repository, or part of it, into Lycana. Do not use for bug fixes, styling, wording or text changes, tests, dependency bumps, or refactors that stay inside one part that is already mapped. Do not use merely because a task mentions Lycana or runs the `lycana` command - this is not a guide to that tool.
+metadata:
+  version: 1.0.0
 ---
 
 # Lycana

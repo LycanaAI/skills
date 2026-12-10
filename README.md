@@ -31,12 +31,23 @@ npx skills add LycanaAI/skills --skill lycana
 ## Layout
 
 ```
-skills/<name>/SKILL.md      the skill's instructions, with name and description in its frontmatter
+skills/<name>/SKILL.md      the skill's instructions, with name, description and metadata.version in its frontmatter
 skills/<name>/references/   longer guides the skill loads when it needs them
 scripts/validate-skills.mjs checks every skill's frontmatter and reference links
+scripts/check-version.mjs   fails when skills/lycana/ changes without its version rising
 ```
 
 Run `node scripts/validate-skills.mjs` before committing a change to a skill. CI runs it on every push and pull request.
+
+## Versions
+
+The `lycana` skill has a version in its frontmatter, `metadata.version`. Raise it with every change under `skills/lycana/`; CI fails a push to `main` or a pull request that changes the skill without raising it. Lycana's release notes show the new version.
+
+- Patch: wording fixes and corrections.
+- Minor: something new the skill can do, or a new reference.
+- Major: a change people must act on, such as needing a newer `lycana` command-line tool, or a removed or renamed workflow.
+
+Check a change locally with `node scripts/check-version.mjs origin/main`.
 
 ## Licence
 
