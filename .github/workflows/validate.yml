@@ -8,26 +8,22 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/validate-skills.mjs
-
-  # A change to skills/lycana/ must raise metadata.version in its SKILL.md.
-  # Most changes land as direct pushes to main, so a push compares with the
-  # commit before it; a pull request compares with its base.
-  version:
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
+      # Full history lets the version check compare with an earlier commit.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the skills
+        run: node scripts/validate-skills.mjs
+
+      # A change to skills/lycana/ must raise metadata.version in its SKILL.md.
+      # Most changes land as direct pushes to main, so a push compares with the
+      # commit before it; a pull request compares with its base. It runs even
+      # when the step above fails, so one push reports both problems.
       - name: Check the skill version went up
+        if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') }}
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
